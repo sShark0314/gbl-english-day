@@ -142,7 +142,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const btn = (url, label, cls = "") => {
   const off = !url || url.startsWith("#");
-  return `<a class="btn ${cls}" href="${off ? "#" : esc(url)}" ${off ? 'aria-disabled="true" title="請先在 CONFIG 填入連結"' : 'target="_blank" rel="noopener noreferrer"'}>${esc(label)}${off ? "" : "（另開新分頁）"}</a>`;
+  return `<a class="btn ${cls}" href="${off ? "#" : esc(url)}" ${off ? 'aria-disabled="true" title="請先在 CONFIG 填入連結"' : 'target="_blank" rel="noopener noreferrer"'}>${esc(label)}${off ? "" : }</a>`;
 };
 const cover = (o) => `<div class="cover" style="background-color:${o.color};${o.img ? `background-image:url('${esc(o.img)}')` : ""}" role="img" aria-label="${esc(o.name || o.caption)}">${o.img ? "" : o.icon}</div>`;
 const strip = (a, b) => `<div class="strip" aria-hidden="true" style="--a:var(--s${a});--b:var(--s${b})">${"<i></i>".repeat(168)}</div>`;
